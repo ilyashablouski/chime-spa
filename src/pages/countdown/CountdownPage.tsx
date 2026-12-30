@@ -12,8 +12,8 @@ export const CountdownPage = () => {
 
   return (
     <ChimeScene
-      className="min-h-[34rem] rounded-2xl border p-4 pb-60 sm:p-6 sm:pb-6"
-      towerClassName="h-52 sm:h-[78%]"
+      className="min-h-[34rem] rounded-2xl border p-4 pb-72 sm:p-6 sm:pb-6"
+      towerClassName="h-72 sm:h-[96%]"
     >
       <div className="flex flex-col items-start gap-5">
         <p className="text-muted-foreground text-sm">Бой: {formatTargetLabel(targetAt)}</p>
