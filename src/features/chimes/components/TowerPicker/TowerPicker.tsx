@@ -22,7 +22,7 @@ export const TowerPicker = () => {
             onClick={() => selectTower(tower.id)}
           >
             {isSelected ? <Check className="text-primary absolute top-2 right-2 size-5" /> : null}
-            <TowerArt tower={tower} className="mx-auto h-36" />
+            <TowerArt tower={tower} className="mx-auto h-40" />
             <p className="mt-2 text-sm font-medium">{tower.title}</p>
             <p className="text-muted-foreground text-xs">{tower.subtitle}</p>
           </button>

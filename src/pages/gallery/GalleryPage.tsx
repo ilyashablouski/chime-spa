@@ -20,7 +20,7 @@ export const GalleryPage = () => {
       {TOWER_CATALOG.map((tower) => (
         <Card key={tower.id}>
           <CardContent className="flex flex-1 flex-col items-center gap-3 text-center">
-            <TowerArt tower={tower} className="h-56" />
+            <TowerArt tower={tower} className="h-64" />
             <h2 className="font-semibold">{tower.title}</h2>
             <p className="text-muted-foreground flex-1 text-sm">{tower.description}</p>
             <Button variant="secondary" onClick={() => handleSelect(tower.id)}>

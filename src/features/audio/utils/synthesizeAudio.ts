@@ -13,7 +13,7 @@ const CHIME_PRESETS: Record<string, { pitches: number[]; step: number; decay: nu
   'chime-spasskaya': { pitches: [392, 330, 349, 262], step: 0.9, decay: 1.8 },
   'chime-bigben': { pitches: [330, 415, 370, 247, 330, 370, 415, 330], step: 0.75, decay: 2 },
   'chime-classic': { pitches: [523, 523, 523, 523], step: 1.1, decay: 1.4 },
-  'chime-bells': { pitches: [659, 784, 880, 988, 784, 659, 587, 784], step: 0.45, decay: 0.9 },
+  'chime-minsk': { pitches: [440, 349, 392, 294], step: 1, decay: 1.6 },
 }
 
 const SCALE = [262, 294, 330, 392, 440, 523, 587, 659]

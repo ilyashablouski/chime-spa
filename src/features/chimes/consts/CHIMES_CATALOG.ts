@@ -1,14 +1,13 @@
-export type TowerId = 'spasskaya' | 'bigben' | 'classic' | 'bells'
+import { TOWER_ASSETS, type TowerAssets, type TowerId } from '@/features/chimes/consts/CHIME_ASSETS'
 
-export type Tower = {
+export type { TowerId }
+
+export type Tower = TowerAssets & {
   id: TowerId
   title: string
   subtitle: string
   description: string
   chimeId: string
-  palette: { body: string; trim: string; roof: string }
-  // Put a real picture into public/towers/ and set its path here to replace the illustration
-  imageSrc?: string
 }
 
 export const TOWER_CATALOG: Tower[] = [
@@ -18,7 +17,7 @@ export const TOWER_CATALOG: Tower[] = [
     subtitle: 'Московского Кремля',
     description: 'Главный новогодний бой страны: перезвон и двенадцать ударов.',
     chimeId: 'chime-spasskaya',
-    palette: { body: '#7c2d24', trim: '#e8c27a', roof: '#1f5c4a' },
+    ...TOWER_ASSETS.spasskaya,
   },
   {
     id: 'bigben',
@@ -26,7 +25,7 @@ export const TOWER_CATALOG: Tower[] = [
     subtitle: 'Вестминстерский дворец',
     description: 'Знаменитая вестминстерская мелодия и низкий колокол.',
     chimeId: 'chime-bigben',
-    palette: { body: '#8a6d3b', trim: '#f3dca0', roof: '#27364f' },
+    ...TOWER_ASSETS.bigben,
   },
   {
     id: 'classic',
@@ -34,18 +33,20 @@ export const TOWER_CATALOG: Tower[] = [
     subtitle: 'Городская ратуша',
     description: 'Ровные торжественные удары старинных городских часов.',
     chimeId: 'chime-classic',
-    palette: { body: '#4a4e69', trim: '#e8c27a', roof: '#2b2d42' },
+    ...TOWER_ASSETS.classic,
   },
   {
-    id: 'bells',
-    title: 'Колокольный звон',
-    subtitle: 'Праздничная звонница',
-    description: 'Быстрый и звонкий перелив колоколов.',
-    chimeId: 'chime-bells',
-    palette: { body: '#d9d4c7', trim: '#c99a3f', roof: '#3b4f8a' },
+    id: 'minsk',
+    title: 'Куранты Минска',
+    subtitle: 'Ворота Минска',
+    description: 'Бой часов на башне у железнодорожного вокзала Минска.',
+    chimeId: 'chime-minsk',
+    ...TOWER_ASSETS.minsk,
   },
 ]
 
 export const BUILTIN_CHIMES = TOWER_CATALOG.map((tower) => ({ id: tower.chimeId, title: `Бой: ${tower.title}` }))
 
-export const getTower = (towerId: TowerId) => TOWER_CATALOG.find((tower) => tower.id === towerId) ?? TOWER_CATALOG[0]
+export const isTowerId = (value: string): value is TowerId => value in TOWER_ASSETS
+
+export const getTower = (towerId: string) => TOWER_CATALOG.find((tower) => tower.id === towerId) ?? TOWER_CATALOG[0]

@@ -1,4 +1,8 @@
+import { useEffect, useRef } from 'react'
+import { BUILDING_CANVAS, getCropWidth, getFaceStyle } from '@/features/chimes/consts/CHIME_ASSETS'
 import type { Tower } from '@/features/chimes/consts/CHIMES_CATALOG'
+import { useChimeStore } from '@/features/chimes/store/chimeStore'
+import { getClockTurns } from '@/features/chimes/utils/clockAngles'
 import { cn } from '@/shared/lib/utils'
 
 type TowerArtProps = {
@@ -6,33 +10,72 @@ type TowerArtProps = {
   className?: string
 }
 
-const WINDOW_COLUMNS = [78, 96, 114]
-const BATTLEMENTS = [52, 72, 92, 112, 132]
-
-// Illustration placeholder; the clock face is centered at (100, 150) with radius 30
 export const TowerArt = ({ tower, className }: TowerArtProps) => {
-  const { body, trim, roof } = tower.palette
+  const showSecondHand = useChimeStore((state) => state.showSecondHand)
+  const hourRef = useRef<HTMLImageElement>(null)
+  const minuteRef = useRef<HTMLImageElement>(null)
+  const secondRef = useRef<HTMLImageElement>(null)
+  const cropWidth = getCropWidth(tower.crop)
+  const faceStyle = getFaceStyle(tower)
 
-  if (tower.imageSrc) {
-    return <img src={tower.imageSrc} alt={tower.title} className={cn('object-contain', className)} />
-  }
+  useEffect(() => {
+    let frameId = 0
+
+    const tick = () => {
+      const turns = getClockTurns(new Date())
+      if (hourRef.current) hourRef.current.style.transform = `rotate(${turns.hour * 360}deg)`
+      if (minuteRef.current) minuteRef.current.style.transform = `rotate(${turns.minute * 360}deg)`
+      if (secondRef.current) secondRef.current.style.transform = `rotate(${turns.second * 360}deg)`
+      frameId = requestAnimationFrame(tick)
+    }
+
+    frameId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(frameId)
+  }, [showSecondHand, tower.id])
 
   return (
-    <svg viewBox="0 0 200 300" role="img" aria-label={tower.title} className={className}>
-      <path d="M100 18 72 108h56Z" fill={roof} />
-      <path d="m100 2 4 10h11l-9 7 4 11-10-7-10 7 4-11-9-7h11Z" fill={trim} />
-      <rect x="66" y="104" width="68" height="90" fill={body} />
-      <rect x="62" y="104" width="76" height="6" fill={trim} />
-      <circle cx="100" cy="150" r="34" fill={trim} />
-      <circle cx="100" cy="150" r="30" fill="#0b1220" />
-      <rect x="52" y="192" width="96" height="108" fill={body} />
-      <rect x="48" y="192" width="104" height="7" fill={trim} />
-      {BATTLEMENTS.map((left) => (
-        <rect key={left} x={left} y="182" width="16" height="10" fill={body} />
-      ))}
-      {WINDOW_COLUMNS.map((left) => (
-        <path key={left} d={`M${left} 262v-34q4-9 8 0v34Z`} fill={trim} opacity="0.75" />
-      ))}
-    </svg>
+    <div
+      role="img"
+      aria-label={tower.title}
+      className={cn('relative overflow-hidden', className)}
+      style={{ aspectRatio: `${cropWidth} / ${BUILDING_CANVAS.height}` }}
+    >
+      <div
+        className="absolute top-0 h-full"
+        style={{
+          width: `${(BUILDING_CANVAS.width / cropWidth) * 100}%`,
+          left: `${(-tower.crop.left / cropWidth) * 100}%`,
+        }}
+      >
+        <img src={tower.buildingSrc} alt="" draggable={false} className="absolute inset-0 size-full" />
+        <img src={tower.faceSrc} alt="" draggable={false} className="absolute" style={faceStyle} />
+        <img
+          ref={hourRef}
+          src={tower.hands.hour}
+          alt=""
+          draggable={false}
+          className="absolute origin-center"
+          style={faceStyle}
+        />
+        <img
+          ref={minuteRef}
+          src={tower.hands.minute}
+          alt=""
+          draggable={false}
+          className="absolute origin-center"
+          style={faceStyle}
+        />
+        {showSecondHand ? (
+          <img
+            ref={secondRef}
+            src={tower.hands.second}
+            alt=""
+            draggable={false}
+            className="absolute origin-center"
+            style={faceStyle}
+          />
+        ) : null}
+      </div>
+    </div>
   )
 }

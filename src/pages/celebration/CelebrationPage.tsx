@@ -9,7 +9,7 @@ export const CelebrationPage = () => (
   <ChimeScene
     fireworks
     className="flex min-h-svh flex-col items-center gap-5 p-4 pb-64 sm:justify-center sm:pb-4"
-    towerClassName="h-56 sm:h-3/5"
+    towerClassName="h-52 sm:h-[58%]"
   >
     <h1 className="pt-10 text-center text-4xl font-bold sm:pt-0 sm:text-6xl">
       С Новым <span className="text-gold">годом!</span>
