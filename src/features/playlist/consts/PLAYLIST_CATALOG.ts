@@ -1,31 +1,26 @@
+import abbaTrack from '@/assets/default-music/ABBA - Happy New Year (part).mp3'
+import serduchkaTrack from '@/assets/default-music/Верка Сердючка - Новогодняя.mp3'
+import steklovataTrack from '@/assets/default-music/Стекловата - Новый год.mp3'
+
 export type Track = { id: string; title: string }
 
 export type Playlist = { id: string; title: string; tracks: Track[] }
 
-const createTracks = (playlistId: string, titles: string[]): Track[] =>
-  titles.map((title, index) => ({ id: `track-${playlistId}-${index + 1}`, title }))
-
 export const CUSTOM_PLAYLIST_ID = 'custom'
+export const DEFAULT_PLAYLIST_ID = 'new-year'
+
+const BUILTIN_TRACKS = [
+  { id: 'track-abba', title: 'ABBA — Happy New Year', src: abbaTrack },
+  { id: 'track-serduchka', title: 'Верка Сердючка — Новогодняя', src: serduchkaTrack },
+  { id: 'track-steklovata', title: 'Стекловата — Новый год', src: steklovataTrack },
+] as const
 
 export const PLAYLIST_CATALOG: Playlist[] = [
   {
-    id: 'new-year',
+    id: DEFAULT_PLAYLIST_ID,
     title: 'Новогодний плейлист',
-    tracks: createTracks('new-year', [
-      'Бой отгремел', 'Мандариновый вальс', 'Снежные огни', 'Бенгальская свеча',
-      'Ёлка горит', 'Первое января', 'Конфетти', 'Загадай желание',
-    ]),
-  },
-  {
-    id: 'winter-night',
-    title: 'Зимняя ночь',
-    tracks: createTracks('winter-night', [
-      'Тихий снег', 'Окна в инее', 'Лунная дорожка', 'Тёплый плед', 'Дальние колокольчики', 'До рассвета',
-    ]),
-  },
-  {
-    id: 'party',
-    title: 'Праздничная вечеринка',
-    tracks: createTracks('party', ['Хлопушки', 'Танцуем!', 'Серпантин', 'Игристое', 'Салют во дворе', 'Ещё по кругу']),
+    tracks: BUILTIN_TRACKS.map(({ id, title }) => ({ id, title })),
   },
 ]
+
+export const getBuiltinTrackSrc = (trackId: string) => BUILTIN_TRACKS.find((track) => track.id === trackId)?.src

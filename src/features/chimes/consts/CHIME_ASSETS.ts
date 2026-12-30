@@ -18,6 +18,10 @@ import minskSecond from '@/assets/chimes-assets/hands/minsk/second.webp'
 import spasskayaHour from '@/assets/chimes-assets/hands/spasskaya/hour.webp'
 import spasskayaMinute from '@/assets/chimes-assets/hands/spasskaya/minute.webp'
 import spasskayaSecond from '@/assets/chimes-assets/hands/spasskaya/second.webp'
+import bigbenChime from '@/assets/bells-audio/big-ben.mp3'
+import classicChime from '@/assets/bells-audio/classic.mp3'
+import minskChime from '@/assets/bells-audio/minsk.mp3'
+import spasskayaChime from '@/assets/bells-audio/spasskaya.wav'
 
 export const BUILDING_CANVAS = { width: 1920, height: 1080 } as const
 
@@ -29,6 +33,7 @@ export type TowerAssets = {
   buildingSrc: string
   faceSrc: string
   hands: { hour: string; minute: string; second: string }
+  chimeSrc: string
   centerPx: readonly [number, number]
   facePlanePx: number
   // Opaque bounds of the building texture, used to crop empty side margins
@@ -40,6 +45,7 @@ export const TOWER_ASSETS: Record<TowerId, TowerAssets> = {
     buildingSrc: spasskayaBuilding,
     faceSrc: spasskayaFace,
     hands: { hour: spasskayaHour, minute: spasskayaMinute, second: spasskayaSecond },
+    chimeSrc: spasskayaChime,
     centerPx: [953.7, 505.1],
     facePlanePx: 110,
     crop: { left: 703, right: 1219 },
@@ -48,6 +54,7 @@ export const TOWER_ASSETS: Record<TowerId, TowerAssets> = {
     buildingSrc: bigbenBuilding,
     faceSrc: bigbenFace,
     hands: { hour: bigbenHour, minute: bigbenMinute, second: bigbenSecond },
+    chimeSrc: bigbenChime,
     centerPx: [959.3, 568.8],
     facePlanePx: 162.3,
     crop: { left: 809, right: 1115 },
@@ -56,6 +63,7 @@ export const TOWER_ASSETS: Record<TowerId, TowerAssets> = {
     buildingSrc: classicBuilding,
     faceSrc: classicFace,
     hands: { hour: classicHour, minute: classicMinute, second: classicSecond },
+    chimeSrc: classicChime,
     centerPx: [957.4, 394.4],
     facePlanePx: 134.4,
     crop: { left: 769, right: 1151 },
@@ -64,6 +72,7 @@ export const TOWER_ASSETS: Record<TowerId, TowerAssets> = {
     buildingSrc: minskBuilding,
     faceSrc: minskFace,
     hands: { hour: minskHour, minute: minskMinute, second: minskSecond },
+    chimeSrc: minskChime,
     centerPx: [954, 300.7],
     facePlanePx: 78.5,
     crop: { left: 648, right: 1256 },

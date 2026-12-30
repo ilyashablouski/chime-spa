@@ -19,7 +19,10 @@ const celebrate = async (key: string, onCelebrate: () => void) => {
   if (!isCurrentCycle(key)) return
 
   useCountdownStore.getState().setPhase('playlist')
-  if (useAudioStore.getState().audioArmed) await playPlaylistFromStart()
+  if (useAudioStore.getState().audioArmed) {
+    await AudioEngine.arm().catch(() => undefined)
+    await playPlaylistFromStart()
+  }
   if (!isCurrentCycle(key)) return
 
   useCountdownStore.getState().setPhase('celebration')
@@ -79,6 +82,20 @@ export const tickCountdown = (onCelebrate: () => void) => {
     notify(difference)
   }
 
-  const leadMs = useChimeStore.getState().chimeMode === 'last-seconds' ? COUNTDOWN_CONSTANTS.LAST_SECONDS_LEAD_MS : 0
-  if (difference <= leadMs) void startChime(key, onCelebrate)
+  if (difference <= 0) {
+    void startChime(key, onCelebrate)
+    return
+  }
+
+  if (useChimeStore.getState().chimeMode !== 'last-seconds') return
+
+  // Start early enough for the selected recording to finish around the target moment
+  void AudioEngine.getDurationMs(useChimeStore.getState().chimeId)
+    .catch(() => COUNTDOWN_CONSTANTS.LAST_SECONDS_LEAD_MS)
+    .then((durationMs) => {
+      const latest = useCountdownStore.getState()
+      if (latest.phase !== 'waiting' || latest.startedKey === key) return
+      if (selectEffectiveTarget(latest) !== key) return
+      if (new Date(key).getTime() - Date.now() <= durationMs) void startChime(key, onCelebrate)
+    })
 }

@@ -50,3 +50,5 @@ export const BUILTIN_CHIMES = TOWER_CATALOG.map((tower) => ({ id: tower.chimeId,
 export const isTowerId = (value: string): value is TowerId => value in TOWER_ASSETS
 
 export const getTower = (towerId: string) => TOWER_CATALOG.find((tower) => tower.id === towerId) ?? TOWER_CATALOG[0]
+
+export const getBuiltinChimeSrc = (chimeId: string) => TOWER_CATALOG.find((tower) => tower.chimeId === chimeId)?.chimeSrc
