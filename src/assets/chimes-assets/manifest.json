@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "units": "pixels",
+  "buildingCanvas": [
+    1920,
+    1080
+  ],
+  "textureCanvas": [
+    1024,
+    1024
+  ],
+  "pivot": {
+    "x": 512.0,
+    "y": 512.0,
+    "normalized": {
+      "x": 0.5,
+      "y": 0.5
+    }
+  },
+  "dialRadiusInTexture": 440,
+  "rimOuterRadiusInTexture": 500,
+  "rotationConvention": "Clockwise. In three.js set mesh.rotation.z = -angleRadians; 0 = 12 o'clock.",
+  "clocks": {
+    "spasskaya": {
+      "name": "Спасская башня (Московский Кремль)",
+      "building": "buildings/spasskaya.webp",
+      "face": "faces/spasskaya.webp",
+      "hands": {
+        "hour": "hands/spasskaya/hour.webp",
+        "minute": "hands/spasskaya/minute.webp",
+        "second": "hands/spasskaya/second.webp"
+      },
+      "handTipInTexture": {
+        "hour": 270,
+        "minute": 400,
+        "second": 420
+      },
+      "placement": {
+        "centerPx": [
+          953.7,
+          505.1
+        ],
+        "whiteDialDiameterPx": 94.5,
+        "facePlanePx": 110.0
+      }
+    },
+    "bigben": {
+      "name": "Биг-Бен (Вестминстерский дворец, Лондон)",
+      "building": "buildings/bigben.webp",
+      "face": "faces/bigben.webp",
+      "hands": {
+        "hour": "hands/bigben/hour.webp",
+        "minute": "hands/bigben/minute.webp",
+        "second": "hands/bigben/second.webp"
+      },
+      "handTipInTexture": {
+        "hour": 265,
+        "minute": 400,
+        "second": 420
+      },
+      "placement": {
+        "centerPx": [
+          959.3,
+          568.8
+        ],
+        "whiteDialDiameterPx": 139.5,
+        "facePlanePx": 162.3
+      }
+    },
+    "classic": {
+      "name": "Классические куранты (ратуша)",
+      "building": "buildings/classic.webp",
+      "face": "faces/classic.webp",
+      "hands": {
+        "hour": "hands/classic/hour.webp",
+        "minute": "hands/classic/minute.webp",
+        "second": "hands/classic/second.webp"
+      },
+      "handTipInTexture": {
+        "hour": 265,
+        "minute": 400,
+        "second": 420
+      },
+      "placement": {
+        "centerPx": [
+          957.4,
+          394.4
+        ],
+        "whiteDialDiameterPx": 115.5,
+        "facePlanePx": 134.4
+      }
+    },
+    "minsk": {
+      "name": "Куранты Минска («Ворота Минска»)",
+      "building": "buildings/minsk.webp",
+      "face": "faces/minsk.webp",
+      "hands": {
+        "hour": "hands/minsk/hour.webp",
+        "minute": "hands/minsk/minute.webp",
+        "second": "hands/minsk/second.webp"
+      },
+      "handTipInTexture": {
+        "hour": 255,
+        "minute": 395,
+        "second": 415
+      },
+      "placement": {
+        "centerPx": [
+          954.0,
+          300.7
+        ],
+        "whiteDialDiameterPx": 67.5,
+        "facePlanePx": 78.5
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Куранты — превью ассетов</title>
+<style>
+  body { margin: 0; background: #14181f; color: #e8e6e0; font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
+  h1 { text-align: center; font-weight: 600; font-size: 22px; margin: 24px 0 4px; }
+  p.sub { text-align: center; color: #9aa3af; margin: 0 0 20px; font-size: 13px; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(320px, 640px)); gap: 20px; justify-content: center; padding: 0 16px 32px; }
+  .card { background: linear-gradient(#2a3442, #1c232e); border-radius: 12px; overflow: hidden; }
+  .card h2 { font-size: 15px; font-weight: 600; margin: 12px 16px 8px; }
+  .stage { position: relative; width: 100%; aspect-ratio: 16 / 9; }
+  .stage img { position: absolute; image-rendering: auto; }
+  .stage img.building { inset: 0; width: 100%; height: 100%; }
+  .stage img.hand { transform-origin: 50% 50%; will-change: transform; }
+</style>
+</head>
+<body>
+<h1>Куранты — живое превью ассетов</h1>
+<p class="sub">Здание + циферблат + три стрелки раздельными слоями, вращение вокруг центра текстуры (pivot 0.5 / 0.5). Время — текущее.</p>
+<div class="grid" id="grid"></div>
+<script>
+const MANIFEST = {
+  spasskaya: { name: "Спасская башня", centerPx: [953.7, 505.1], facePlanePx: 110.0 },
+  bigben:    { name: "Биг-Бен",        centerPx: [959.3, 568.8], facePlanePx: 162.3 },
+  classic:   { name: "Классические куранты", centerPx: [957.4, 394.4], facePlanePx: 134.4 },
+  minsk:     { name: "Куранты Минска", centerPx: [954.0, 300.7], facePlanePx: 78.5 }
+};
+const grid = document.getElementById('grid');
+const clocks = [];
+for (const [key, c] of Object.entries(MANIFEST)) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.innerHTML = `<h2>${c.name}</h2><div class="stage"></div>`;
+  const stage = card.querySelector('.stage');
+  grid.appendChild(card);
+
+  const mk = (src, cls) => {
+    const img = document.createElement('img');
+    img.src = src; img.className = cls; img.draggable = false;
+    stage.appendChild(img);
+    return img;
+  };
+  mk(`buildings/${key}.webp`, 'building');
+
+  const [cx, cy] = c.centerPx, S = c.facePlanePx;
+  const place = (img) => {
+    img.style.left = ((cx - S / 2) / 1920 * 100) + '%';
+    img.style.top = ((cy - S / 2) / 1080 * 100) + '%';
+    img.style.width = (S / 1920 * 100) + '%';
+  };
+  place(mk(`faces/${key}.webp`, 'face'));
+  const hands = {};
+  for (const n of ['hour', 'minute', 'second']) {
+    hands[n] = mk(`hands/${key}/${n}.webp`, 'hand');
+    place(hands[n]);
+  }
+  clocks.push(hands);
+}
+function tick() {
+  const d = new Date();
+  const s = d.getSeconds() + d.getMilliseconds() / 1000;
+  const m = d.getMinutes() + s / 60;
+  const h = (d.getHours() % 12) + m / 60;
+  for (const hands of clocks) {
+    hands.hour.style.transform = `rotate(${h / 12 * 360}deg)`;
+    hands.minute.style.transform = `rotate(${m / 60 * 360}deg)`;
+    hands.second.style.transform = `rotate(${s / 60 * 360}deg)`;
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+</script>
+</body>
+</html>
