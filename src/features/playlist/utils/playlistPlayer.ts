@@ -23,8 +23,8 @@ const isChiming = () => {
   return true
 }
 
-export const playTrack = async (trackId: string) => {
-  if (isChiming()) return
+export const playTrack = async (trackId: string, notifyOnError = true) => {
+  if (isChiming()) return false
 
   const { setPlayback } = usePlaylistStore.getState()
   setPlayback({ currentTrackId: trackId, isPlaying: true })
@@ -35,24 +35,34 @@ export const playTrack = async (trackId: string) => {
       volume: useAudioStore.getState().musicVolume,
       onEnded: () => void playNextTrack(),
     })
+    return true
   } catch {
     setPlayback({ isPlaying: false })
-    toast.error('Не удалось включить трек. Нажмите «Играть»')
+    if (notifyOnError) toast.error('Не удалось включить трек. Нажмите «Играть»')
+    return false
   }
 }
 
-export const playNextTrack = async () => {
+const playAdjacentTrack = async (step: number) => {
   const tracks = getActiveTracks()
   if (tracks.length === 0) return
 
   const { currentTrackId } = usePlaylistStore.getState()
   const index = tracks.findIndex((track) => track.id === currentTrackId)
-  await playTrack(tracks[(index + 1) % tracks.length].id)
+  const nextIndex =
+    index === -1 ? (step > 0 ? 0 : tracks.length - 1) : (index + step + tracks.length) % tracks.length
+
+  await playTrack(tracks[nextIndex].id)
 }
 
-export const playPlaylistFromStart = async () => {
+export const playNextTrack = () => playAdjacentTrack(1)
+
+export const playPreviousTrack = () => playAdjacentTrack(-1)
+
+export const playPlaylistFromStart = async (notifyOnError = true) => {
   const [firstTrack] = getActiveTracks()
-  if (firstTrack) await playTrack(firstTrack.id)
+  if (!firstTrack) return false
+  return playTrack(firstTrack.id, notifyOnError)
 }
 
 export const togglePlayback = async () => {

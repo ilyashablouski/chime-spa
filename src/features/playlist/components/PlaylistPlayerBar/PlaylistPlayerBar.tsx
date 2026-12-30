@@ -1,8 +1,8 @@
-import { Pause, Play, SkipForward } from 'lucide-react'
+import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import { VolumeSlider } from '@/features/audio/components/VolumeSlider'
 import { useAudioStore } from '@/features/audio/store/audioStore'
 import { usePlaylistStore } from '@/features/playlist/store/playlistStore'
-import { findActivePlaylist, playNextTrack, togglePlayback } from '@/features/playlist/utils/playlistPlayer'
+import { findActivePlaylist, playNextTrack, playPreviousTrack, togglePlayback } from '@/features/playlist/utils/playlistPlayer'
 import { Button } from '@/shared/components/ui/button'
 
 export const PlaylistPlayerBar = () => {
@@ -21,6 +21,9 @@ export const PlaylistPlayerBar = () => {
           <p className="truncate font-medium">{currentTrack?.title ?? 'Ничего не играет'}</p>
           <p className="text-muted-foreground truncate text-xs">{playlist.title}</p>
         </div>
+        <Button size="icon-lg" variant="secondary" aria-label="Предыдущий трек" disabled={isEmpty} onClick={() => void playPreviousTrack()}>
+          <SkipBack />
+        </Button>
         <Button size="icon-lg" aria-label={isPlaying ? 'Пауза' : 'Играть'} disabled={isEmpty} onClick={() => void togglePlayback()}>
           {isPlaying ? <Pause /> : <Play />}
         </Button>
