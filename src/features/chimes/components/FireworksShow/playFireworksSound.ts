@@ -1,7 +1,7 @@
 import fireworksSoundSrc from '@/assets/sounds/fireworks.mp3'
 import { AudioEngine } from '@/features/audio/services/AudioEngine'
 
-const FIREWORKS_FALLBACK_MS = 10_000
+const FIREWORKS_FALLBACK_MS = 20_000
 const FIREWORKS_END_PAD_MS = 250
 
 type FireworksSound = {
@@ -25,6 +25,7 @@ export const startFireworksSound = (volume: number): FireworksSound => {
 
   const finish = () => {
     window.clearTimeout(timeoutId)
+    element.onloadedmetadata = null
     settle?.()
     settle = undefined
   }
@@ -42,11 +43,21 @@ export const startFireworksSound = (volume: number): FireworksSound => {
         if (stopped) return
         started = true
         element.onended = finish
-        const durationMs =
-          Number.isFinite(element.duration) && element.duration > 0
-            ? element.duration * 1000 + FIREWORKS_END_PAD_MS
-            : FIREWORKS_FALLBACK_MS
-        waitForFallback(durationMs)
+
+        const scheduleStop = () => {
+          const durationMs =
+            Number.isFinite(element.duration) && element.duration > 0
+              ? element.duration * 1000 + FIREWORKS_END_PAD_MS
+              : FIREWORKS_FALLBACK_MS
+          waitForFallback(durationMs)
+        }
+
+        if (Number.isFinite(element.duration) && element.duration > 0) {
+          scheduleStop()
+        } else {
+          element.onloadedmetadata = scheduleStop
+          waitForFallback(FIREWORKS_FALLBACK_MS)
+        }
       })
       .catch(() => {
         if (!stopped && !started) waitForFallback(FIREWORKS_FALLBACK_MS)
