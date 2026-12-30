@@ -25,7 +25,7 @@ export const ChimeScene = ({ children, fireworks, className, towerClassName }: C
           <SkyScene fireworks={fireworks} />
         </Suspense>
       </div>
-      <div className={cn('pointer-events-none absolute right-0 bottom-0', towerClassName)}>
+      <div className={cn('pointer-events-none absolute right-0 bottom-0 md:right-8', towerClassName)}>
         <Suspense fallback={null}>
           <TowerScene key={towerId} />
         </Suspense>
