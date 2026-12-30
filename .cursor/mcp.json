@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "shadcn": {
+      "command": "npx",
+      "args": ["shadcn@latest", "mcp"],
+      "alwaysAllow": [
+        "search_items_in_registries",
+        "get_add_command_for_items",
+        "get_project_registries",
+        "list_items_in_registries",
+        "view_items_in_registries",
+        "get_item_examples_from_registries",
+        "get_audit_checklist"
+      ]
+    },
+
+    "tailwindcss-server": {
+      "command": "npx",
+      "args": ["-y", "tailwindcss-mcp-server"],
+      "alwaysAllow": [
+        "convert_css_to_tailwind",
+        "get_tailwind_colors",
+        "get_tailwind_config_guide",
+        "install_tailwind",
+        "generate_color_palette",
+        "generate_component_template",
+        "search_tailwind_docs",
+        "get_tailwind_utilities"
+      ]
+    }
+  }
+}

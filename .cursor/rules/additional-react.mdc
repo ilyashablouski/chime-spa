@@ -1,0 +1,119 @@
+---
+description: React refs safety and component props/composition architecture
+alwaysApply: true
+---
+
+!Critical. React refs (`ref.current`): never read or write refs during render (including in the component/hook body, `useMemo`, or `useCallback` factories).
+
+- Allowed: effects (`useEffect` / `useLayoutEffect`), event handlers, and other non-render callbacks.
+- To keep the latest callback/prop in a ref, sync it inside `useEffect`:
+
+```tsx
+const callbackRef = useRef(callback);
+
+useEffect(() => {
+  callbackRef.current = callback;
+}, [callback]);
+```
+
+- Do NOT do this during render:
+
+```tsx
+// BAD — ESLint: Cannot access refs during render
+callbackRef.current = callback;
+```
+
+- Exception: one-time lazy init only when `ref.current === null` (see React docs). Prefer effects for callback/prop syncing.
+
+# React Component Props & Composition Architecture
+
+When creating or refactoring React components, follow these rules:
+
+## 1. Limit the Number of Props
+- Keep a maximum of **7–9 props** per component.
+- If a component exceeds 9 props, stop and decompose it: use composition slots (`ReactNode`), group closely related parameters into typed objects, or split the component into smaller focused ones.
+
+## 2. Avoid Pass-Through Props (Prop Drilling)
+- Wrapper or layout components must not accept dozens of props solely to forward them to child components.
+- Instead of forwarding props, use **composition and slots** (`headerSlot`, `actionsSlot`, `menuSlot`, `children`), assembling child components at a higher level.
+
+```tsx
+// ❌ Bad: Forwarding dozens of props through a layout component
+<CommentItemMain
+  comment={comment}
+  canEdit={canEdit}
+  canDelete={canDelete}
+  isDeleting={isDeleting}
+  onStartEdit={onStartEdit}
+  onDelete={onDelete}
+  onReaction={onReaction}
+  // ...20 more pass-through props
+/>
+
+// ✅ Good: Using composition slots and domain-grouped props
+<CommentItemMain
+  comment={comment}
+  bodyText={bodyText}
+  editState={editState}
+  menuSlot={<CommentItemMenu {...menuProps} />}
+  actionsSlot={<CommentItemActions {...actionsProps} />}
+/>
+```
+
+## 3. Keep UI Components Dumb & Localize State
+- Do not pass shared list-level state collections (`Set<number>`, `Map`, arrays of IDs) along with `item.id` into list item components for internal lookups.
+- Compute boolean flags in the parent or hook (`isPopoverOpen`, `isLoading`, `isExpanded`) and pass simple primitives down.
+- Do not force UI components to inject `item.id` or metadata into callbacks (e.g., `onReaction(item.id, type)`). Pass pre-bound handlers instead (`onToggleReaction: (type: string) => void`).
+
+```tsx
+// ❌ Bad: Passing list-level Sets and raw IDs into an item component
+<CommentItemActions
+  comment={comment}
+  openReactionPopovers={openReactionPopovers}
+  reactingComments={reactingComments}
+  onReaction={(id, type, current, counts) => handleReaction(id, type, current, counts)}
+/>
+
+// ✅ Good: Passing pre-computed primitives and bound callbacks
+<CommentItemActions
+  reactions={{
+    currentUserReaction,
+    items: reactionItems,
+    isPopoverOpen: openReactionPopovers.has(comment.id),
+    isReacting: reactingComments.has(comment.id),
+    onToggleReaction: (type) => handleReaction(comment.id, type),
+  }}
+  canReply={!commentsClosed}
+  onReply={() => handleReply(comment.id)}
+/>
+```
+
+## 4. Group Related Props Instead of Using a Single `config` Object
+- Do not bundle all props into a single catch-all `config` or `options` object—this hides dependencies and breaks memoization.
+- Group only tightly coupled data and callbacks by domain (e.g., `editState`, `reactions`, `replies`, `permissions`).
+
+```tsx
+// ❌ Bad: Single monolithic config object
+type Props = {
+  config: {
+    comment: Comment;
+    isEditing: boolean;
+    editContent: string;
+    canReport: boolean;
+    onSave: () => void;
+    onReport: () => void;
+  };
+};
+
+// ✅ Good: Focused domain groups
+type Props = {
+  comment: Comment;
+  editState: {
+    isEditing: boolean;
+    content: string;
+    onSave: () => void;
+  };
+  canReport: boolean;
+  onReport: () => void;
+};
+```

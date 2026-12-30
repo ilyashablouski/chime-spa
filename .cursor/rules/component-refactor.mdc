@@ -1,0 +1,96 @@
+---
+description: Use when refactoring or splitting React components/features — hooks placement (useXxx.hook.ts), one component per file (SRP), thin orchestrators, slots/domain props, composition under components/
+alwaysApply: false
+---
+
+# Component refactor conventions
+
+Apply when refactoring or splitting React UI. Complements `additional-react.mdc` and `mcp-structure-naming.mdc` — do not weaken those rules.
+
+## Goals
+
+- Logic (state / effects / async) lives in hooks; JSX components stay thin and presentational where possible.
+- One React component per file (single responsibility). Do not declare a second component (`FooForm`, `FooView`, helpers with JSX) in the same module as the exported shell — move it to `components/SubName/`.
+- Public APIs of feature entry components stay stable unless the task explicitly changes them.
+
+## Hooks — where and how to name
+
+**Feature-level** (feed/detail/domain data shared across the feature):
+
+- `features/<feature>/hooks/useFeatureThing.ts`
+- Barrel: `hooks/index.ts` with `export * from './useFeatureThing'`
+
+**Local to a component:**
+
+- One hook → `useThing.hook.ts` next to the component (file name = hook name + `.hook.ts`)
+- Two or more → `ComponentName/hooks/` + `hooks/index.ts` (`export *`)
+
+```
+// ✅ useWallPostActions.hook.ts
+export const useWallPostActions = () => { ... }
+
+// ❌ WallPostActions.hook.ts  (file must start with the hook name)
+```
+
+Do not invent a hook only to satisfy structure. Extract when logic is reused in 2+ places or is a clear independent unit (dialogs state, form draft, observers, etc.).
+
+**Refs:** never put a `RefObject` in the same object that the component reads during render for non-ref fields if ESLint `react-hooks/refs` taints the whole return. Keep view-tracking refs (or similar) as a separate hook call / separate destructure from domain state.
+
+## File / folder layout (nested UI)
+
+```
+ComponentName/
+├── ComponentName.tsx          # orchestrator or shell only
+├── useThing.hook.ts           # optional single local hook
+├── ComponentName.utils.ts     # mappers/helpers (no JSX)
+├── component-name.styles.ts   # large Tailwind maps
+├── components/
+│   └── SubName/
+│       ├── SubName.tsx
+│       └── index.ts           # export * from './SubName'
+└── hooks/                     # when 2+ local hooks
+    ├── useFoo.ts
+    └── index.ts
+```
+
+Imports: `@/` alias (not `../` across folders). Barrels: `export * from '...'` only.
+
+## Thin orchestrator pattern
+
+```tsx
+// ComponentName.tsx — wire hooks → composition
+export const ComponentName = (props) => {
+  const state = useComponentName(props);
+  return (
+    <article>
+      <ComponentHeader {...} menuSlot={<OwnerMenu ... />} />
+      <ComponentBody {...} />
+      <ComponentDialogs {...} />
+    </article>
+  );
+};
+```
+
+- Shell may own open/close gates, scroll lock, `key={id}` remount — not full form/list markup.
+- Prefer slots (`headerSlot`, `toolbarSlot`, `children`) over pass-through props.
+- Group related props into domain objects (`reactions`, `comments`, `edit`, `remove`) — max **7–9** props per component; no catch-all `config`.
+
+## Handlers and JSX
+
+- Named `handleXxx` in the component/hook for multi-line or non-trivial logic.
+- One-line `onClick={() => setOpen(false)}` is fine.
+- Module-level constants/helpers that do not depend on props/hooks — outside the component.
+- Lists with the same structure → `.map` over data arrays.
+
+## Media (molwe-front)
+
+Published/user-facing images in product UI use `AppImage` (`@/components/app-image`), not raw `<img>`, so Next optimizations apply. Local `blob:` / pending upload previews may stay `<img>` or `AppImage` with `unoptimized`.
+
+## Checklist before finishing a refactor
+
+1. No second component left in the same file as the primary export.
+2. Hooks named and filed as `useXxx` / `useXxx.hook.ts`.
+3. Orchestrator thin; presentational pieces under `components/`.
+4. Props ≤ 9 or grouped; slots instead of drilling.
+5. No ref access during render; refs not mixed into render-read hook bags.
+6. `@/` imports, `export *` barrels, public entry API unchanged unless requested.

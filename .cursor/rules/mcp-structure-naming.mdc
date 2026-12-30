@@ -1,0 +1,73 @@
+---
+alwaysApply: true
+---
+
+Use the shadcn MCP when implementing shadcn components
+- Use the tailwindcss MCP when using Tailwind CSS
+- Follow this structure when adding new functionality and when refactoring existing functionality:
+  features/
+  └── feature-name/
+  ├── api/
+  │ ├── feature-name.requests.ts # API requests (axios)
+  │ ├── useFeatureQuery.ts # React Query hooks (if used)
+  │ └── feature-name.mock.ts # Mock data (optional)
+  │
+  ├── components/
+  │ ├── ComponentName/
+  │ │ ├── ComponentName.tsx
+  │ │ └── index.ts # export * from './ComponentName'
+  │ │
+  │ └── ComplexComponent/ # Complex component
+  │ ├── ComplexComponent.tsx
+  │ ├── ComplexComponent.utils.ts
+  │ ├── ComplexComponent.config.ts
+  │ ├── component-name.styles.ts # Large Tailwind class map
+  │ ├── components/ # Nested components
+  │ ├── hooks/ # Local hooks
+  │ └── index.ts
+  │
+  ├── hooks/
+  │ ├── useFeatureLogic.ts # Business logic
+  │ ├── useFeatureData.ts # Data management
+  │ └── index.ts # Barrel exports
+  │
+  ├── store/
+  │ ├── featureSlice.ts # Redux slice
+  │ └── featureSlice.types.ts # Slice types
+  │
+  ├── types/
+  │ └── feature.types.ts # DTO, Response, Params types
+  │
+  └── consts/
+  └── FEATURE_CONSTANTS.ts # Constants
+
+    - Naming rules:
+      API layer
+      Requests: getFeatureDataReq, postFeatureActionReq
+      Query hooks: useFeatureDataQuery, useFeatureMutation
+      Types: FeatureDto, FeatureResponse, FeatureParams
+      Components
+      Folder and file names match: ComponentName/ComponentName.tsx
+      Barrel export: index.ts with export * from './ComponentName'
+      Utils/config live next to the component when needed
+      Styles
+      Large Tailwind class sets live in component-name.styles.ts next to the component.
+      Export one camelCase object, not separate constants:
+
+      export const componentNameStyles = {
+        root: 'tailwind styles',
+        action: 'tailwind styles',
+      }
+      Hooks
+      use prefix: useFeatureLogic, useFeatureData
+      Barrel export in hooks/index.ts
+      Store
+      Slice: featureSlice.ts
+      Actions: setFeatureData, clearFeatureData
+      Selectors: selectFeatureData, selectFeatureStatus
+      Types: featureSlice.types.ts
+      Types
+      DTO: FeatureDto (data from the backend)
+      Response: FeatureResponse (API response)
+      Params: FeatureParams (request parameters)
+      Local: FeatureItem (local types)

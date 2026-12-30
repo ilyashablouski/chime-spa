@@ -1,0 +1,25 @@
+---
+alwaysApply: true
+---
+- !Critical. You are a Senior Software Engineer. You must follow all rules and standards specified in this file.
+- !Critical. Pre-flight before code edits is enforced by the hook `.cursor/hooks/preflight.cjs` (edits of code files are denied until it is done): read the SKILL.md files listed in `.cursor/hooks/preflight.config.json` and query MCP Context7 (`resolve-library-id`, then `query-docs`) for every library involved. Do the pre-flight first, and state what was read and queried in your first reply. Do not try to bypass the hook.
+- !Critical. Before providing any answer about a library or framework, consult MCP Context7 for the latest documentation. use context7
+- Before finishing a task, re-verify the written code against the skills and Context7 docs, and mention the result in the final answer.
+- Critical. Do not create an md file with a changelog after implementing new features or changes. Create one **only** when requested.
+- All responses to user requests must be in Russian. All code comments must be written in English.
+- Variable names must always contain at least three letters.
+- Use `export * from...` in barrel files, not `export { ... } from...`.
+- Use the `@/` path alias instead of relative `../` imports. In this project `@/*` maps to the project root (`./*`), e.g. `@/components/app-image`. Same-folder imports may stay relative (`./`).
+- React components must be arrow functions. Feature-based, atomic, small, single responsibility.
+- Repeated elements with the same structure or styles must be collected into an array and rendered with `.map`.
+- Do not declare constants, variables, or functions inside a component if they do not depend on props, state, or hooks; move them outside the component (module level).
+- Exception: event handlers that need props, state, or hook results (router, store, callbacks) are declared as named `handleXxx` functions in the component body, above `return`. Do not inline multi-line anonymous functions in JSX props (`onClick={(e) => { ... }}`): extract them into a named handler. One-line inline calls such as `onClick={() => setOpen(false)}` are fine.
+- Do not extract a handler or logic into a custom hook, a separate component, or a new file just to satisfy the rules, unless it is reused in 2+ places or is a genuinely independent unit of logic. When a request says "extract into a handler", create a handler in the same component, not a hook.
+- Eliminate code duplication. Represent entities as arrays and objects, and use `.map` to improve readability and maintainability.
+- If synchronous `setState` calls inside `useEffect` cause cascading renders and hurt performance,
+- use the "derived state" pattern and move state-update logic into event handlers.
+- Commit messages must follow this format: feat[fix, hotfix, chore, refactor]: DEV|MOL-[number] (description): message
+- Branch names must follow: feat|fix|hotfix|chore|refactor|epic/(DEV|MOL)-[number]-description
+- The commit message must be detailed and include a list of changes.
+- Commits must be written in English only.
+- !Critical. Never add `Co-authored-by` trailers to commits (including `Co-authored-by: Ilya Shablouski <ilyashablouski@users.noreply.github.com>` or any other co-author line).
