@@ -24,7 +24,13 @@ export const ArmAudioButton = () => {
   }
 
   return (
-    <Button variant={audioArmed ? 'secondary' : 'default'} size="lg" aria-pressed={audioArmed} onClick={handleClick}>
+    <Button
+      variant={audioArmed ? 'secondary' : 'default'}
+      size="lg"
+      className="max-md:h-8 max-md:px-2 max-md:text-xs"
+      aria-pressed={audioArmed}
+      onClick={handleClick}
+    >
       {audioArmed ? <Volume2 /> : <VolumeX />}
       {audioArmed ? 'Звук к бою включён' : 'Включить звук к бою'}
     </Button>

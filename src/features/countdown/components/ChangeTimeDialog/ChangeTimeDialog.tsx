@@ -44,7 +44,7 @@ export const ChangeTimeDialog = () => {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="secondary" size="lg">
+        <Button variant="secondary" size="lg" className="max-md:h-8 max-md:px-2 max-md:text-xs">
           <Clock />
           Изменить время
         </Button>

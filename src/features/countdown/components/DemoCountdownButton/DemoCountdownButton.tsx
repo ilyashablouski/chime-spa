@@ -19,7 +19,7 @@ export const DemoCountdownButton = () => {
   }
 
   return (
-    <Button variant="outline" size="lg" onClick={handleClick}>
+    <Button variant="outline" size="lg" className="max-md:h-8 max-md:px-2 max-md:text-xs" onClick={handleClick}>
       <Play />
       Демо 15 секунд
     </Button>
