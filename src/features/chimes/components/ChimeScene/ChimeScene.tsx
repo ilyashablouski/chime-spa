@@ -8,12 +8,13 @@ const SkyScene = lazy(() => import('@/features/chimes/components/SkyScene/SkySce
 type ChimeSceneProps = {
   children?: ReactNode
   fireworks?: boolean
+  faceClockSlot?: ReactNode
   className?: string
   towerClassName?: string
 }
 
 // Night sky behind the content plus the selected tower with a live clock
-export const ChimeScene = ({ children, fireworks, className, towerClassName }: ChimeSceneProps) => {
+export const ChimeScene = ({ children, fireworks, faceClockSlot, className, towerClassName }: ChimeSceneProps) => {
   const towerId = useChimeStore((state) => state.towerId)
 
   return (
@@ -25,10 +26,13 @@ export const ChimeScene = ({ children, fireworks, className, towerClassName }: C
           <SkyScene fireworks={fireworks} />
         </Suspense>
       </div>
-      <div className={cn('pointer-events-none absolute right-0 bottom-0 md:right-8', towerClassName)}>
-        <Suspense fallback={null}>
-          <TowerScene key={towerId} />
-        </Suspense>
+      <div className={cn('pointer-events-none absolute right-2 bottom-0 flex items-center gap-16', towerClassName)}>
+        {faceClockSlot}
+        <div className="h-full">
+          <Suspense fallback={null}>
+            <TowerScene key={towerId} />
+          </Suspense>
+        </div>
       </div>
       {children}
     </section>
