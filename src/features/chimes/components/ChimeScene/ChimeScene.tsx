@@ -26,7 +26,7 @@ export const ChimeScene = ({ children, fireworks, faceClockSlot, className, towe
           <SkyScene fireworks={fireworks} />
         </Suspense>
       </div>
-      <div className={cn('pointer-events-none absolute right-2 bottom-0 flex items-center gap-16', towerClassName)}>
+      <div className={cn('pointer-events-none absolute right-2 bottom-0 flex items-center gap-30', towerClassName)}>
         {faceClockSlot}
         <div className="h-full">
           <Suspense fallback={null}>
