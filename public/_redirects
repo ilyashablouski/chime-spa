@@ -1,2 +1,5 @@
+# Shared tree API must stay ahead of the SPA fallback
+/api/tree  /.netlify/functions/tree  200
+
 # Serve the SPA for every client-side route
 /*    /index.html   200

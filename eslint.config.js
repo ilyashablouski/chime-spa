@@ -19,4 +19,10 @@ export default defineConfig([
       globals: globals.browser,
     },
   },
+  {
+    files: ['vite.config.ts', 'vite-tree-api.ts', 'netlify/functions/**/*.ts'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
 ])

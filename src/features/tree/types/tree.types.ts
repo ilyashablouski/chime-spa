@@ -11,3 +11,13 @@ export type TreeOrnamentDraft = {
   photoSrc: string | null
   size: number
 }
+
+export type TreeDocument = {
+  revision: number
+  ornaments: TreeOrnamentItem[]
+}
+
+export type TreeWriteParams = {
+  revision: number
+  ornaments: TreeOrnamentItem[]
+}
