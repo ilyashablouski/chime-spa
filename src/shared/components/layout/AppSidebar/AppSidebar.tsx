@@ -13,6 +13,9 @@ import { NAV_ITEMS } from '@/shared/constants/NAV_ITEMS'
 import { useIsMobile } from '@/shared/hooks/use-mobile'
 import { cn } from '@/shared/lib/utils'
 
+const sidebarLabelClassName =
+  'min-w-0 overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-300 ease-in-out'
+
 export const AppSidebar = () => {
   const { pathname } = useLocation()
   const isMobile = useIsMobile()
@@ -32,7 +35,7 @@ export const AppSidebar = () => {
           <BellRing className="text-gold size-6 shrink-0" />
           <span
             className={cn(
-              'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-300 ease-in-out',
+              sidebarLabelClassName,
               open ? 'max-w-32 opacity-100' : 'max-w-0 opacity-0',
             )}
           >
@@ -45,12 +48,22 @@ export const AppSidebar = () => {
           <SidebarMenu>
             {NAV_ITEMS.map(({ path, label, Icon }) => (
               <SidebarMenuItem key={path}>
-                <SidebarMenuButton asChild size="lg" isActive={pathname === path} tooltip={label}>
+                <SidebarMenuButton
+                  asChild
+                  size="lg"
+                  isActive={pathname === path}
+                  tooltip={label}
+                  className={cn(
+                    'transition-[width,gap] duration-300 ease-in-out',
+                    !open && 'w-8 gap-0',
+                  )}
+                >
                   <NavLink to={path} aria-label={label}>
                     <Icon />
                     <span
+                      aria-hidden={!open}
                       className={cn(
-                        'overflow-hidden whitespace-nowrap transition-[max-width,opacity] duration-300 ease-in-out',
+                        sidebarLabelClassName,
                         open ? 'max-w-40 opacity-100' : 'max-w-0 opacity-0',
                       )}
                     >
