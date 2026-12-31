@@ -1,6 +1,13 @@
 import { lazy, Suspense, type ReactNode } from 'react'
+import snowdriftMobSrc from '@/assets/images/snowdrift-mob.avif'
+import snowdriftSrc from '@/assets/images/snowdrift.avif'
 import { useChimeStore } from '@/features/chimes/store/chimeStore'
 import { cn } from '@/shared/lib/utils'
+
+const SNOWDRIFT_WIDTH = 2172
+const SNOWDRIFT_HEIGHT = 724
+// Matches the app md breakpoint used by the mobile chrome
+const DESKTOP_SNOWDRIFT_MEDIA = '(min-width: 768px)'
 
 const TowerScene = lazy(() => import('@/features/chimes/components/TowerScene/TowerScene'))
 const SkyScene = lazy(() => import('@/features/chimes/components/SkyScene/SkyScene'))
@@ -34,7 +41,17 @@ export const ChimeScene = ({ children, fireworks, faceClockSlot, className, towe
           </Suspense>
         </div>
       </div>
-      {children}
+      <picture className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] block">
+        <source media={DESKTOP_SNOWDRIFT_MEDIA} srcSet={snowdriftSrc} />
+        <img
+          src={snowdriftMobSrc}
+          alt=""
+          width={SNOWDRIFT_WIDTH}
+          height={SNOWDRIFT_HEIGHT}
+          className="h-auto w-full"
+        />
+      </picture>
+      <div className="relative z-10 w-full">{children}</div>
     </section>
   )
 }

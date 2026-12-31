@@ -35,7 +35,7 @@ export const FaceClock = ({ className }: FaceClockProps) => {
     <div
       role="img"
       aria-label={`Циферблат: ${tower.title}`}
-      className={cn('relative aspect-square size-36 xl:size-52', className)}
+      className={cn('relative z-[2] aspect-square size-36 xl:size-52', className)}
     >
       <img src={tower.faceSrc} alt="" draggable={false} className="absolute inset-0 size-full" />
       <img ref={hourRef} src={tower.hands.hour} alt="" draggable={false} className="absolute inset-0 size-full origin-center" />
