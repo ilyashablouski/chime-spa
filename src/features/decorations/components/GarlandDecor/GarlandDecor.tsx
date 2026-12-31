@@ -11,6 +11,6 @@ export const GarlandDecor = () => (
     width={GARLAND_IMAGE_WIDTH}
     height={GARLAND_IMAGE_HEIGHT}
     aria-hidden
-    className="pointer-events-none fixed -top-7 left-1/2 z-40 w-56 -translate-x-1/2 select-none sm:w-80 md:w-[28rem]"
+    className="pointer-events-none fixed -top-5  left-1/2 z-40 w-56 -translate-x-1/2 select-none sm:w-80 md:w-[20rem]"
   />
 )
