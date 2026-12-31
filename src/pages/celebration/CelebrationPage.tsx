@@ -10,6 +10,7 @@ import { PlaylistPlayerBar } from '@/features/playlist/components/PlaylistPlayer
 import { usePlaylistStore } from '@/features/playlist/store/playlistStore'
 import { playPlaylistFromStart } from '@/features/playlist/utils/playlistPlayer'
 import { DecoratedTree } from '@/features/tree/components/DecoratedTree'
+import { CelebrationCatVideo } from '@/pages/celebration/components/CelebrationCatVideo'
 import { Button } from '@/shared/components/ui/button'
 import { ROUTES } from '@/shared/constants/routes'
 
@@ -54,6 +55,7 @@ export const CelebrationPage = () => {
           С Новым <span className="text-gold">годом!</span>
         </h1>
         <p className="text-muted-foreground text-center">Пусть всё загаданное сбудется</p>
+        <CelebrationCatVideo />
         <div className="w-full max-w-md">
           <PlaylistPlayerBar />
         </div>
