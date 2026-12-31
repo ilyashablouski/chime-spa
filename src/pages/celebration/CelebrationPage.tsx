@@ -5,6 +5,7 @@ import { toast } from 'sonner'
 import { AudioEngine } from '@/features/audio/services/AudioEngine'
 import { useAudioStore } from '@/features/audio/store/audioStore'
 import { ChimeScene } from '@/features/chimes/components/ChimeScene'
+import { SnowmanDecor } from '@/features/decorations/components/SnowmanDecor'
 import { ConfettiCannons } from '@/features/chimes/components/ConfettiCannons'
 import { PlaylistPlayerBar } from '@/features/playlist/components/PlaylistPlayerBar'
 import { usePlaylistStore } from '@/features/playlist/store/playlistStore'
@@ -47,6 +48,7 @@ export const CelebrationPage = () => {
       fireworks
       className="flex min-h-svh flex-col items-center p-4 pt-20 pb-64 sm:justify-center sm:pt-4 sm:pb-4"
       towerClassName="h-[99%]"
+      snowmanSlot={<SnowmanDecor className="h-32 sm:h-44 lg:h-56" />}
       leftSlot={<DecoratedTree className="h-full" />}
     >
       <ConfettiCannons />

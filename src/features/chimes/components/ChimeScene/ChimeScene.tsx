@@ -16,6 +16,7 @@ type ChimeSceneProps = {
   children?: ReactNode
   fireworks?: boolean
   faceClockSlot?: ReactNode
+  snowmanSlot?: ReactNode
   leftSlot?: ReactNode
   className?: string
   towerClassName?: string
@@ -26,6 +27,7 @@ export const ChimeScene = ({
   children,
   fireworks,
   faceClockSlot,
+  snowmanSlot,
   leftSlot,
   className,
   towerClassName,
@@ -44,9 +46,18 @@ export const ChimeScene = ({
       {leftSlot ? (
         <div className="pointer-events-none absolute -bottom-4 left-1 z-0 h-[36%] sm:left-3 sm:h-full">{leftSlot}</div>
       ) : null}
-      <div className={cn('pointer-events-none absolute right-2 bottom-0 flex items-center gap-30', towerClassName)}>
-        {faceClockSlot}
-        <div className="h-full">
+      <div className={cn('pointer-events-none absolute right-2 bottom-0 flex items-center', towerClassName)}>
+        {faceClockSlot ? (
+          <div className="relative flex shrink-0 items-center self-stretch">
+            {snowmanSlot ? (
+              <div className="absolute right-full bottom-0 mr-3 translate-y-[10%]">{snowmanSlot}</div>
+            ) : null}
+            {faceClockSlot}
+          </div>
+        ) : snowmanSlot ? (
+          <div className="mr-3 shrink-0 translate-y-[10%] self-end">{snowmanSlot}</div>
+        ) : null}
+        <div className={cn('h-full shrink-0', snowmanSlot && !faceClockSlot ? 'ml-6' : null)}>
           <Suspense fallback={null}>
             <TowerScene key={towerId} />
           </Suspense>
