@@ -14,13 +14,13 @@ export const TreeDecorator = ({ decorator }: TreeDecoratorProps) => {
 
   return (
     <div className="bg-card relative flex min-h-[34rem] items-end justify-center overflow-hidden rounded-xl p-4 ring-1 ring-foreground/10 sm:min-h-[42rem]">
+      <FallingSnow sceneId={TREE_SNOW_SCENE_ID} />
       <DecoratedTree
         treeRef={treeRef}
-        className="h-[32rem] sm:h-[40rem]"
+        className="z-10 h-[32rem] sm:h-[40rem]"
         hiddenOrnamentId={dragState?.kind === 'hung' ? dragState.ornamentId : null}
         onOrnamentPointerDown={handleOrnamentPointerDown}
       />
-      <FallingSnow sceneId={TREE_SNOW_SCENE_ID} />
       {dragState ? (
         <div
           className="pointer-events-none fixed z-50"
