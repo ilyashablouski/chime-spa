@@ -27,11 +27,7 @@ export const TreeDecorator = ({ decorator }: TreeDecoratorProps) => {
             top: dragState.clientY - dragState.grabOffsetY,
           }}
         >
-          <TreeOrnament
-            photoSrc={dragState.photoSrc}
-            bowColor={dragState.bowColor}
-            outlineColor={dragState.outlineColor}
-          />
+          <TreeOrnament photoSrc={dragState.photoSrc} size={dragState.size} />
         </div>
       ) : null}
     </div>

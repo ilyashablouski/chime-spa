@@ -1,6 +1,7 @@
 import { X } from 'lucide-react'
 import type { PointerEvent } from 'react'
 import { TreeOrnament } from '@/features/tree/components/TreeOrnament'
+import { LIBRARY_ORNAMENT_SIZE } from '@/features/tree/consts/TREE_CONSTANTS'
 import type { TreeOrnamentItem } from '@/features/tree/types/tree.types'
 import { cn } from '@/shared/lib/utils'
 
@@ -33,17 +34,13 @@ export const OrnamentLibraryItem = ({
       aria-label={ornament.hung ? 'Шарик уже на ёлке' : 'Шарик из списка'}
       disabled={ornament.hung}
       className={cn(
-        'touch-none rounded-full focus-visible:ring-3 focus-visible:ring-ring/50',
+        'touch-none focus-visible:ring-3 focus-visible:ring-ring/50',
         ornament.hung && 'cursor-default opacity-50',
         isDragging && 'opacity-0',
       )}
       onPointerDown={ornament.hung ? undefined : onPointerDown}
     >
-      <TreeOrnament
-        photoSrc={ornament.photoSrc}
-        bowColor={ornament.bowColor}
-        outlineColor={ornament.outlineColor}
-      />
+      <TreeOrnament photoSrc={ornament.photoSrc} size={LIBRARY_ORNAMENT_SIZE} />
     </button>
   </div>
 )

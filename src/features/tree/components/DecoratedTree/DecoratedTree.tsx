@@ -47,11 +47,7 @@ export const DecoratedTree = ({
                 className="pointer-events-none absolute -translate-x-1/2"
                 style={ornamentStyle}
               >
-                <TreeOrnament
-                  photoSrc={ornament.photoSrc}
-                  bowColor={ornament.bowColor}
-                  outlineColor={ornament.outlineColor}
-                />
+                <TreeOrnament photoSrc={ornament.photoSrc} size={ornament.size} />
               </div>
             )
           }
@@ -62,17 +58,13 @@ export const DecoratedTree = ({
               type="button"
               aria-label="Шарик на ёлке"
               className={cn(
-                'absolute -translate-x-1/2 touch-none rounded-full focus-visible:ring-3 focus-visible:ring-ring/50',
+                'absolute -translate-x-1/2 touch-none focus-visible:ring-3 focus-visible:ring-ring/50',
                 hidden && 'opacity-0',
               )}
               style={ornamentStyle}
               onPointerDown={(event) => onOrnamentPointerDown?.(ornament.id, event)}
             >
-              <TreeOrnament
-                photoSrc={ornament.photoSrc}
-                bowColor={ornament.bowColor}
-                outlineColor={ornament.outlineColor}
-              />
+              <TreeOrnament photoSrc={ornament.photoSrc} size={ornament.size} />
             </button>
           )
         })}

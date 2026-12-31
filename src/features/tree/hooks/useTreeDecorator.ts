@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { toast } from 'sonner'
 import {
-  DEFAULT_BOW_COLOR,
-  DEFAULT_OUTLINE_COLOR,
+  clampOrnamentSize,
+  DEFAULT_ORNAMENT_SIZE,
   MAX_TREE_ORNAMENTS,
   ORNAMENT_CROP_MIN_ZOOM,
 } from '@/features/tree/consts/TREE_CONSTANTS'
@@ -18,8 +18,7 @@ type DragState = {
   kind: DragKind
   ornamentId: string
   photoSrc: string
-  bowColor: string
-  outlineColor: string
+  size: number
   clientX: number
   clientY: number
   startX: number
@@ -40,8 +39,7 @@ const DRAG_MOVE_THRESHOLD = 6
 
 const EMPTY_DRAFT: TreeOrnamentDraft = {
   photoSrc: null,
-  bowColor: DEFAULT_BOW_COLOR,
-  outlineColor: DEFAULT_OUTLINE_COLOR,
+  size: DEFAULT_ORNAMENT_SIZE,
 }
 
 const EMPTY_CROP: CropState | null = null
@@ -53,7 +51,7 @@ export const useTreeDecorator = () => {
   const hangOrnament = useTreeStore((state) => state.hangOrnament)
   const moveOrnament = useTreeStore((state) => state.moveOrnament)
   const unhangOrnament = useTreeStore((state) => state.unhangOrnament)
-  const updateOrnamentColors = useTreeStore((state) => state.updateOrnamentColors)
+  const updateOrnamentSize = useTreeStore((state) => state.updateOrnamentSize)
   const deleteOrnament = useTreeStore((state) => state.deleteOrnament)
   const ornaments = useTreeStore((state) => state.ornaments)
   const [draft, setDraft] = useState<TreeOrnamentDraft>(EMPTY_DRAFT)
@@ -63,12 +61,14 @@ export const useTreeDecorator = () => {
   const [selectedOrnamentId, setSelectedOrnamentId] = useState<string | null>(null)
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
 
-  const latestOrnament = ornaments.find((ornament) => ornament.id === draftOrnamentId) ?? null
-  const previewDraft: TreeOrnamentDraft = latestOrnament
+  const latestOrnament =
+    ornaments.find((ornament) => ornament.id === draftOrnamentId) ?? ornaments.at(-1) ?? null
+  const selectedOrnament = ornaments.find((ornament) => ornament.id === selectedOrnamentId) ?? null
+  const activeOrnament = selectedOrnament ?? latestOrnament
+  const previewDraft: TreeOrnamentDraft = activeOrnament
     ? {
-        photoSrc: latestOrnament.photoSrc,
-        bowColor: latestOrnament.bowColor,
-        outlineColor: latestOrnament.outlineColor,
+        photoSrc: activeOrnament.photoSrc,
+        size: activeOrnament.size,
       }
     : draft
 
@@ -97,8 +97,7 @@ export const useTreeDecorator = () => {
       const photoSrc = await cropOrnamentPhoto(cropState.sourceSrc, cropState)
       const ornamentId = addOrnament({
         photoSrc,
-        bowColor: draft.bowColor,
-        outlineColor: draft.outlineColor,
+        size: draft.size,
       })
       if (!ornamentId) {
         toast.error(`Можно создать не больше ${MAX_TREE_ORNAMENTS} шариков`)
@@ -106,6 +105,7 @@ export const useTreeDecorator = () => {
       }
       setDraft((current) => ({ ...current, photoSrc }))
       setDraftOrnamentId(ornamentId)
+      setSelectedOrnamentId(null)
       setCropState(null)
     } catch {
       toast.error('Не удалось обрезать фото')
@@ -116,12 +116,11 @@ export const useTreeDecorator = () => {
     setCropState(null)
   }
 
-  const handleDraftColorChange = (key: 'bowColor' | 'outlineColor', color: string) => {
-    setDraft((current) => ({ ...current, [key]: color }))
-    if (!draftOrnamentId || !latestOrnament) return
-    const nextBow = key === 'bowColor' ? color : latestOrnament.bowColor
-    const nextOutline = key === 'outlineColor' ? color : latestOrnament.outlineColor
-    updateOrnamentColors(draftOrnamentId, nextBow, nextOutline)
+  const handleDraftSizeChange = (size: number) => {
+    const nextSize = clampOrnamentSize(size)
+    setDraft((current) => ({ ...current, size: nextSize }))
+    if (!activeOrnament) return
+    updateOrnamentSize(activeOrnament.id, nextSize)
   }
 
   const startDrag = (
@@ -157,14 +156,17 @@ export const useTreeDecorator = () => {
       kind: 'library',
       ornamentId,
       photoSrc: ornament.photoSrc,
-      bowColor: ornament.bowColor,
-      outlineColor: ornament.outlineColor,
+      size: ornament.size,
     })
   }
 
   const handleDraftPointerDown = (event: PointerEvent<HTMLButtonElement>) => {
-    if (!draftOrnamentId) return
-    handleLibraryPointerDown(draftOrnamentId, event)
+    if (!activeOrnament) return
+    if (activeOrnament.hung) {
+      handleOrnamentPointerDown(activeOrnament.id, event)
+      return
+    }
+    handleLibraryPointerDown(activeOrnament.id, event)
   }
 
   const handleOrnamentPointerDown = (ornamentId: string, event: PointerEvent<HTMLButtonElement>) => {
@@ -175,8 +177,7 @@ export const useTreeDecorator = () => {
       kind: 'hung',
       ornamentId,
       photoSrc: ornament.photoSrc,
-      bowColor: ornament.bowColor,
-      outlineColor: ornament.outlineColor,
+      size: ornament.size,
     })
   }
 
@@ -263,7 +264,7 @@ export const useTreeDecorator = () => {
     handleCropChange,
     handleCropConfirm,
     handleCropCancel,
-    handleDraftColorChange,
+    handleDraftSizeChange,
     handleDraftPointerDown,
     handleLibraryPointerDown,
     handleOrnamentPointerDown,

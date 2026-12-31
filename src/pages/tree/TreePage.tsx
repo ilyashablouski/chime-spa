@@ -43,7 +43,7 @@ export const TreePage = () => {
           />
         }
         onPhotoSelect={decorator.handlePhotoSelect}
-        onColorChange={decorator.handleDraftColorChange}
+        onSizeChange={decorator.handleDraftSizeChange}
         onPreviewPointerDown={decorator.handleDraftPointerDown}
         onRemoveSelected={decorator.handleRemoveSelected}
       />

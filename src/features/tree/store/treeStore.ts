@@ -1,10 +1,14 @@
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { MAX_TREE_ORNAMENTS } from '@/features/tree/consts/TREE_CONSTANTS'
+import {
+  clampOrnamentSize,
+  DEFAULT_ORNAMENT_SIZE,
+  MAX_TREE_ORNAMENTS,
+} from '@/features/tree/consts/TREE_CONSTANTS'
 import type { TreeOrnamentItem } from '@/features/tree/types/tree.types'
 import { STORAGE_KEYS } from '@/shared/constants/STORAGE_KEYS'
 
-type TreeOrnamentCreate = Pick<TreeOrnamentItem, 'photoSrc' | 'bowColor' | 'outlineColor'>
+type TreeOrnamentCreate = Pick<TreeOrnamentItem, 'photoSrc' | 'size'>
 
 type TreeState = {
   ornaments: TreeOrnamentItem[]
@@ -12,7 +16,7 @@ type TreeState = {
   hangOrnament: (ornamentId: string, posX: number, posY: number) => boolean
   moveOrnament: (ornamentId: string, posX: number, posY: number) => void
   unhangOrnament: (ornamentId: string) => void
-  updateOrnamentColors: (ornamentId: string, bowColor: string, outlineColor: string) => void
+  updateOrnamentSize: (ornamentId: string, size: number) => void
   deleteOrnament: (ornamentId: string) => void
 }
 
@@ -28,8 +32,6 @@ const normalizeOrnament = (value: unknown): TreeOrnamentItem | null => {
   if (
     typeof value.id !== 'string' ||
     typeof value.photoSrc !== 'string' ||
-    typeof value.bowColor !== 'string' ||
-    typeof value.outlineColor !== 'string' ||
     typeof value.posX !== 'number' ||
     typeof value.posY !== 'number'
   ) {
@@ -39,8 +41,7 @@ const normalizeOrnament = (value: unknown): TreeOrnamentItem | null => {
   return {
     id: value.id,
     photoSrc: value.photoSrc,
-    bowColor: value.bowColor,
-    outlineColor: value.outlineColor,
+    size: typeof value.size === 'number' ? clampOrnamentSize(value.size) : DEFAULT_ORNAMENT_SIZE,
     hung: typeof value.hung === 'boolean' ? value.hung : true,
     posX: value.posX,
     posY: value.posY,
@@ -69,7 +70,14 @@ export const useTreeStore = create<TreeState>()(
         set({
           ornaments: [
             ...get().ornaments,
-            { ...ornament, id: ornamentId, hung: false, posX: 0, posY: 0 },
+            {
+              ...ornament,
+              id: ornamentId,
+              size: clampOrnamentSize(ornament.size),
+              hung: false,
+              posX: 0,
+              posY: 0,
+            },
           ],
         })
         return ornamentId
@@ -98,10 +106,10 @@ export const useTreeStore = create<TreeState>()(
             ornament.id === ornamentId ? { ...ornament, hung: false } : ornament,
           ),
         }),
-      updateOrnamentColors: (ornamentId, bowColor, outlineColor) =>
+      updateOrnamentSize: (ornamentId, size) =>
         set({
           ornaments: get().ornaments.map((ornament) =>
-            ornament.id === ornamentId ? { ...ornament, bowColor, outlineColor } : ornament,
+            ornament.id === ornamentId ? { ...ornament, size: clampOrnamentSize(size) } : ornament,
           ),
         }),
       deleteOrnament: (ornamentId) =>
@@ -110,7 +118,7 @@ export const useTreeStore = create<TreeState>()(
     {
       name: STORAGE_KEYS.TREE,
       storage: createJSONStorage(() => localStorage),
-      version: 2,
+      version: 3,
       migrate: migrateTree,
     },
   ),

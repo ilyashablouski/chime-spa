@@ -2,12 +2,16 @@ import { Upload } from 'lucide-react'
 import { useRef, type ChangeEvent, type PointerEvent, type ReactNode } from 'react'
 import { OrnamentCropper } from '@/features/tree/components/OrnamentCropper'
 import { TreeOrnament } from '@/features/tree/components/TreeOrnament'
-import { ORNAMENT_COLOR_FIELDS, ORNAMENT_COLOR_PRESETS } from '@/features/tree/consts/TREE_CONSTANTS'
+import {
+  ORNAMENT_SIZE_MAX,
+  ORNAMENT_SIZE_MIN,
+  ORNAMENT_SIZE_STEP,
+} from '@/features/tree/consts/TREE_CONSTANTS'
 import type { TreeOrnamentDraft } from '@/features/tree/types/tree.types'
 import { Button } from '@/shared/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/shared/components/ui/card'
-import { Input } from '@/shared/components/ui/input'
 import { Label } from '@/shared/components/ui/label'
+import { Slider } from '@/shared/components/ui/slider'
 
 type OrnamentCropSession = {
   sourceSrc: string
@@ -25,7 +29,7 @@ type OrnamentWorkshopProps = {
   selectedOrnamentId: string | null
   librarySlot: ReactNode
   onPhotoSelect: (file: File) => void
-  onColorChange: (key: 'bowColor' | 'outlineColor', color: string) => void
+  onSizeChange: (size: number) => void
   onPreviewPointerDown: (event: PointerEvent<HTMLButtonElement>) => void
   onRemoveSelected: () => void
 }
@@ -36,7 +40,7 @@ export const OrnamentWorkshop = ({
   selectedOrnamentId,
   librarySlot,
   onPhotoSelect,
-  onColorChange,
+  onSizeChange,
   onPreviewPointerDown,
   onRemoveSelected,
 }: OrnamentWorkshopProps) => {
@@ -46,6 +50,10 @@ export const OrnamentWorkshop = ({
     const file = event.target.files?.[0]
     if (file) onPhotoSelect(file)
     event.target.value = ''
+  }
+
+  const handleSizeChange = ([nextSize]: number[]) => {
+    onSizeChange(nextSize)
   }
 
   return (
@@ -78,53 +86,37 @@ export const OrnamentWorkshop = ({
           />
         ) : (
           <>
-            {ORNAMENT_COLOR_FIELDS.map(({ key, label }) => (
-              <div key={key} className="flex flex-col gap-2">
-                <Label htmlFor={key}>{label}</Label>
-                <div className="flex items-center gap-2">
-                  <Input
-                    id={key}
-                    type="color"
-                    value={draft[key]}
-                    className="h-8 w-12 cursor-pointer p-1"
-                    onChange={(event) => onColorChange(key, event.target.value)}
-                  />
-                  <div className="flex flex-wrap gap-1">
-                    {ORNAMENT_COLOR_PRESETS.map((color) => (
-                      <button
-                        key={`${key}-${color}`}
-                        type="button"
-                        aria-label={`${label}: ${color}`}
-                        className="size-6 rounded-full border border-white/30"
-                        style={{ backgroundColor: color }}
-                        onClick={() => onColorChange(key, color)}
-                      />
-                    ))}
-                  </div>
-                </div>
-              </div>
-            ))}
             {draft.photoSrc ? (
               <div className="flex flex-col items-center gap-2">
                 <p className="text-muted-foreground text-center text-sm">
-                  Перетащите шарик на ёлку мышкой или пальцем
+                  Перетащите шарик и при необходимости измените его размер
                 </p>
                 <button
                   type="button"
                   aria-label="Готовый шарик"
-                  className="touch-none rounded-full focus-visible:ring-3 focus-visible:ring-ring/50"
+                  className="touch-none focus-visible:ring-3 focus-visible:ring-ring/50"
                   onPointerDown={onPreviewPointerDown}
                 >
-                  <TreeOrnament
-                    photoSrc={draft.photoSrc}
-                    bowColor={draft.bowColor}
-                    outlineColor={draft.outlineColor}
-                  />
+                  <TreeOrnament photoSrc={draft.photoSrc} size={draft.size} />
                 </button>
               </div>
             ) : (
               <p className="text-muted-foreground text-sm">Сначала загрузите фото для шарика</p>
             )}
+            {draft.photoSrc || selectedOrnamentId ? (
+              <div className="flex flex-col gap-2">
+                <Label htmlFor="ornament-size">Размер шарика</Label>
+                <Slider
+                  id="ornament-size"
+                  aria-label="Размер шарика"
+                  min={ORNAMENT_SIZE_MIN}
+                  max={ORNAMENT_SIZE_MAX}
+                  step={ORNAMENT_SIZE_STEP}
+                  value={[draft.size]}
+                  onValueChange={handleSizeChange}
+                />
+              </div>
+            ) : null}
             {librarySlot}
             {selectedOrnamentId ? (
               <Button variant="secondary" onClick={onRemoveSelected}>

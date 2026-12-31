@@ -1,8 +1,7 @@
 export type TreeOrnamentItem = {
   id: string
   photoSrc: string
-  bowColor: string
-  outlineColor: string
+  size: number
   hung: boolean
   posX: number
   posY: number
@@ -10,6 +9,5 @@ export type TreeOrnamentItem = {
 
 export type TreeOrnamentDraft = {
   photoSrc: string | null
-  bowColor: string
-  outlineColor: string
+  size: number
 }
