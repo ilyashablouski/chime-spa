@@ -21,10 +21,17 @@ export const AppHeader = () => {
       </div>
       <div className="flex items-start gap-2">
         <SidebarToggleButton />
-        <div>
-          <h1 className="text-2xl font-semibold">{current.label}</h1>
-          <p className="text-muted-foreground text-sm">{current.subtitle}</p>
-        </div>
+        {pathname === ROUTES.TREE ? (
+          <h1 className="flex min-w-0 flex-wrap items-baseline gap-x-2 text-2xl font-semibold">
+            {current.label}
+            <span className="text-muted-foreground text-sm font-normal">- {current.subtitle}</span>
+          </h1>
+        ) : (
+          <div>
+            <h1 className="text-2xl font-semibold">{current.label}</h1>
+            <p className="text-muted-foreground text-sm">{current.subtitle}</p>
+          </div>
+        )}
       </div>
     </header>
   )

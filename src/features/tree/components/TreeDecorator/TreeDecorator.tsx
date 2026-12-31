@@ -12,10 +12,10 @@ export const TreeDecorator = ({ decorator }: TreeDecoratorProps) => {
   const { treeRef, dragState, handleOrnamentPointerDown } = decorator
 
   return (
-    <div className="bg-card relative flex min-h-[28rem] items-end justify-center overflow-hidden rounded-xl p-4 ring-1 ring-foreground/10">
+    <div className="bg-card relative flex min-h-[34rem] items-end justify-center overflow-hidden rounded-xl p-4 ring-1 ring-foreground/10 sm:min-h-[42rem]">
       <DecoratedTree
         treeRef={treeRef}
-        className="h-[26rem] sm:h-[32rem]"
+        className="h-[32rem] sm:h-[40rem]"
         hiddenOrnamentId={dragState?.kind === 'hung' ? dragState.ornamentId : null}
         onOrnamentPointerDown={handleOrnamentPointerDown}
       />
