@@ -1,3 +1,4 @@
+import { FallingSnow, TREE_SNOW_SCENE_ID } from '@/features/chimes/components/FallingSnow'
 import { DecoratedTree } from '@/features/tree/components/DecoratedTree'
 import { TreeOrnament } from '@/features/tree/components/TreeOrnament'
 import type { useTreeDecorator } from '@/features/tree/hooks/useTreeDecorator'
@@ -19,6 +20,7 @@ export const TreeDecorator = ({ decorator }: TreeDecoratorProps) => {
         hiddenOrnamentId={dragState?.kind === 'hung' ? dragState.ornamentId : null}
         onOrnamentPointerDown={handleOrnamentPointerDown}
       />
+      <FallingSnow sceneId={TREE_SNOW_SCENE_ID} />
       {dragState ? (
         <div
           className="pointer-events-none fixed z-50"
