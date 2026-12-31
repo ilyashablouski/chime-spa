@@ -1,7 +1,7 @@
 import { Stars } from '@react-three/drei'
 import { Canvas } from '@react-three/fiber'
 import { lazy, Suspense } from 'react'
-import { FallingSnow } from '@/features/chimes/components/FallingSnow'
+import { FallingSnow, SKY_SNOW_SCENE_ID } from '@/features/chimes/components/FallingSnow'
 
 const FireworksShow = lazy(() =>
   import('@/features/chimes/components/FireworksShow/FireworksShow').then((module) => ({
@@ -23,7 +23,7 @@ const SkyScene = ({ fireworks = false }: SkySceneProps) => (
         <FireworksShow />
       </Suspense>
     ) : null}
-    <FallingSnow />
+    <FallingSnow sceneId={SKY_SNOW_SCENE_ID} />
   </div>
 )
 

@@ -25,6 +25,44 @@ export const createSnowflake = (width: number, height: number): SnowflakeFlake =
 export const createSnowfall = (width: number, height: number) =>
   Array.from({ length: SNOWFLAKE_COUNT }, () => createSnowflake(width, height))
 
+export const cloneSnowfall = (flakes: SnowflakeFlake[]) => flakes.map((flake) => ({ ...flake }))
+
+export const scaleSnowfall = (flakes: SnowflakeFlake[], scaleX: number, scaleY: number) => {
+  for (const flake of flakes) {
+    flake.posX *= scaleX
+    flake.posY *= scaleY
+  }
+}
+
+export type SnowSession = {
+  flakes: SnowflakeFlake[]
+  width: number
+  height: number
+}
+
+const snowSessions = new Map<string, SnowSession>()
+
+export const readSnowSession = (sceneId: string) => {
+  const session = snowSessions.get(sceneId)
+  if (!session) return null
+
+  return {
+    flakes: cloneSnowfall(session.flakes),
+    width: session.width,
+    height: session.height,
+  }
+}
+
+export const writeSnowSession = (sceneId: string, session: SnowSession) => {
+  if (session.flakes.length === 0 || session.width === 0 || session.height === 0) return
+
+  snowSessions.set(sceneId, {
+    flakes: cloneSnowfall(session.flakes),
+    width: session.width,
+    height: session.height,
+  })
+}
+
 export const updateSnowflake = (
   flake: SnowflakeFlake,
   width: number,
