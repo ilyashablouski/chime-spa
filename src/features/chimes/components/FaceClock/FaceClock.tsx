@@ -1,8 +1,12 @@
 import { useEffect, useRef } from 'react'
+import hatSrc from '@/assets/images/decorations/hat.avif'
 import { getTower } from '@/features/chimes/consts/CHIMES_CATALOG'
 import { useChimeStore } from '@/features/chimes/store/chimeStore'
 import { getClockTurns } from '@/features/chimes/utils/clockAngles'
 import { cn } from '@/shared/lib/utils'
+
+const HAT_IMAGE_WIDTH = 700
+const HAT_IMAGE_HEIGHT = 623
 
 type FaceClockProps = {
   className?: string
@@ -55,6 +59,16 @@ export const FaceClock = ({ className }: FaceClockProps) => {
           className="absolute inset-0 size-full origin-center"
         />
       ) : null}
+      {/* Santa hat sits on the dial, not on the tower */}
+      <img
+        src={hatSrc}
+        alt=""
+        width={HAT_IMAGE_WIDTH}
+        height={HAT_IMAGE_HEIGHT}
+        aria-hidden
+        draggable={false}
+        className="pointer-events-none absolute -top-[28%] left-[60%] z-[3] w-[84%] max-w-none -translate-x-1/2 -rotate-8 select-none"
+      />
     </div>
   )
 }
