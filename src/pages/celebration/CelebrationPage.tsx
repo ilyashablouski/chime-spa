@@ -45,7 +45,7 @@ export const CelebrationPage = () => {
   return (
     <ChimeScene
       fireworks
-      className="flex min-h-svh flex-col items-center p-4 pb-64 sm:justify-center sm:pb-4"
+      className="flex min-h-svh flex-col items-center p-4 pt-20 pb-64 sm:justify-center sm:pt-4 sm:pb-4"
       towerClassName="h-[99%]"
       leftSlot={<DecoratedTree className="h-full" />}
     >
