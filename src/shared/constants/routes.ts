@@ -4,6 +4,7 @@ export const ROUTES = {
   CHIMES: '/chimes',
   PLAYLIST: '/playlist',
   GALLERY: '/gallery',
+  TREE: '/tree',
   SETTINGS: '/settings',
   CELEBRATION: '/celebration',
 } as const

@@ -1,4 +1,4 @@
-import { AlarmClock, Clock, House, Image, Music, Settings } from 'lucide-react'
+import { AlarmClock, Clock, House, Image, Music, Settings, TreePine } from 'lucide-react'
 import { ROUTES } from '@/shared/constants/routes'
 
 export const NAV_ITEMS = [
@@ -7,6 +7,7 @@ export const NAV_ITEMS = [
   { path: ROUTES.CHIMES, label: 'Куранты', shortLabel: 'Куранты', subtitle: 'Башня и звук боя', Icon: AlarmClock },
   { path: ROUTES.PLAYLIST, label: 'Плейлист', shortLabel: 'Плейлист', subtitle: 'Музыка после боя', Icon: Music },
   { path: ROUTES.GALLERY, label: 'Галерея', shortLabel: 'Галерея', subtitle: 'Четыре башни с боем', Icon: Image },
+  { path: ROUTES.TREE, label: 'Ёлка', shortLabel: 'Ёлка', subtitle: 'Украсьте ёлку своими шариками', Icon: TreePine },
   { path: ROUTES.SETTINGS, label: 'Настройки', shortLabel: 'Настройки', subtitle: 'Звук и уведомления', Icon: Settings },
 ]
 

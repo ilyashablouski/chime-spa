@@ -9,6 +9,7 @@ import { ConfettiCannons } from '@/features/chimes/components/ConfettiCannons'
 import { PlaylistPlayerBar } from '@/features/playlist/components/PlaylistPlayerBar'
 import { usePlaylistStore } from '@/features/playlist/store/playlistStore'
 import { playPlaylistFromStart } from '@/features/playlist/utils/playlistPlayer'
+import { DecoratedTree } from '@/features/tree/components/DecoratedTree'
 import { Button } from '@/shared/components/ui/button'
 import { ROUTES } from '@/shared/constants/routes'
 
@@ -45,6 +46,7 @@ export const CelebrationPage = () => {
       fireworks
       className="flex min-h-svh flex-col items-center p-4 pb-64 sm:justify-center sm:pb-4"
       towerClassName="h-[99%]"
+      leftSlot={<DecoratedTree className="h-full" />}
     >
       <ConfettiCannons />
       <div className="flex w-full flex-col items-center gap-5">
