@@ -56,7 +56,7 @@ export const CelebrationPage = () => {
         </h1>
         <p className="text-muted-foreground text-center">Пусть всё загаданное сбудется</p>
         <CelebrationCatVideo />
-        <div className="w-full max-w-md">
+        <div className="w-full max-w-sm">
           <PlaylistPlayerBar />
         </div>
         <Button asChild size="lg">
