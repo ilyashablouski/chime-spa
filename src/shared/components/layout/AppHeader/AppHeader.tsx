@@ -1,5 +1,6 @@
 import { BellRing, Settings } from 'lucide-react'
 import { Link, useLocation } from 'react-router'
+import { SidebarToggleButton } from '@/shared/components/layout/SidebarToggleButton'
 import { NAV_ITEMS } from '@/shared/constants/NAV_ITEMS'
 import { ROUTES } from '@/shared/constants/routes'
 
@@ -18,8 +19,13 @@ export const AppHeader = () => {
           <Settings className="size-5" />
         </Link>
       </div>
-      <h1 className="text-2xl font-semibold">{current.label}</h1>
-      <p className="text-muted-foreground text-sm">{current.subtitle}</p>
+      <div className="flex items-start gap-2">
+        <SidebarToggleButton />
+        <div>
+          <h1 className="text-2xl font-semibold">{current.label}</h1>
+          <p className="text-muted-foreground text-sm">{current.subtitle}</p>
+        </div>
+      </div>
     </header>
   )
 }

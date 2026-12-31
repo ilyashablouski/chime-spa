@@ -1,6 +1,5 @@
-import { BellRing, Menu } from 'lucide-react'
+import { BellRing } from 'lucide-react'
 import { NavLink, useLocation } from 'react-router'
-import { Button } from '@/shared/components/ui/button'
 import {
   Sidebar,
   SidebarContent,
@@ -17,11 +16,7 @@ import { cn } from '@/shared/lib/utils'
 export const AppSidebar = () => {
   const { pathname } = useLocation()
   const isMobile = useIsMobile()
-  const { open, toggleSidebar } = useSidebar()
-
-  const handleToggleSidebar = () => {
-    toggleSidebar()
-  }
+  const { open } = useSidebar()
 
   return (
     <Sidebar
@@ -29,7 +24,7 @@ export const AppSidebar = () => {
       className={cn(
         'sticky top-0 h-svh overflow-hidden border-r transition-[width] duration-300 ease-in-out',
         isMobile && 'hidden',
-        open ? 'w-64' : 'w-24',
+        open ? 'w-64' : 'w-16',
       )}
     >
       <SidebarHeader className="flex-row items-center gap-2 overflow-hidden px-4 py-6 text-lg font-semibold">
@@ -44,17 +39,6 @@ export const AppSidebar = () => {
             Куранты
           </span>
         </div>
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="ml-auto shrink-0"
-          aria-label={open ? 'Свернуть меню' : 'Развернуть меню'}
-          aria-expanded={open}
-          onClick={handleToggleSidebar}
-        >
-          <Menu />
-        </Button>
       </SidebarHeader>
       <SidebarContent className="px-3">
         <nav aria-label="Основная навигация">
