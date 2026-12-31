@@ -51,8 +51,8 @@ export const CelebrationPage = () => {
     >
       <ConfettiCannons />
       <div className="flex w-full flex-col items-center gap-5">
-        <h1 className="pt-10 text-center text-4xl font-bold sm:pt-0 sm:text-6xl">
-          С Новым <span className="text-gold">годом!</span>
+        <h1 className="pt-10 text-center text-4xl font-bold sm:pt-0 sm:text-7xl">
+          С Новым <span className="text-red-500">годом!</span>
         </h1>
         <p className="text-muted-foreground text-center">Пусть всё загаданное сбудется</p>
         <CelebrationCatVideo />
